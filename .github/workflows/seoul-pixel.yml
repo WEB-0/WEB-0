@@ -1,0 +1,36 @@
+name: Seoul Postcard
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 18 * * *"  # 03:17 Asia/Seoul the following day
+
+permissions:
+  contents: write
+
+concurrency:
+  group: seoul-postcard-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: python -m pip install "Pillow==12.3.0"
+      - name: Draw the Seochon postcard
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python seoul-pixel/render.py --theme seochon --readme README.md
+      - name: Publish updated postcard
+        run: |
+          git add -- profile/seochon.png README.md
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh Seochon postcard"
+          git pull --rebase
+          git push
