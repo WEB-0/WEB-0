@@ -200,10 +200,10 @@ def main():
             parser.exit(1, "Set GITHUB_REPOSITORY_OWNER and GITHUB_TOKEN to read live data.\n")
         try:
             days, joined, pinned = fetch_activity(login, token, start, now)
-            languages, repo_stats, release, popular = fetch_repositories(login, token)
+            languages, repo_stats, release, popular, public_repos = fetch_repositories(login, token)
             feature = pinned or popular
             empty_calendar = not any(count for count, _ in days.values())
-            mail, merged_days = fetch_mail(login, token, start, now.date(), count_days=empty_calendar)
+            mail, merged_days = fetch_mail(login, token, start, now.date(), public_repos, count_days=empty_calendar)
             if empty_calendar and merged_days:
                 metric = "merged"
                 days = {}

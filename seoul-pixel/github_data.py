@@ -2,6 +2,7 @@
 import json
 from collections import Counter
 from datetime import date, datetime, time, timezone
+from urllib.parse import quote
 from urllib.request import Request, urlopen
 
 LEVELS = ("NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE")
@@ -25,10 +26,10 @@ LANGUAGE_FIELDS = """
 REPOS_QUERY = """
 query SeoulRepositories($login: String!, $after: String) {
   user(login: $login) {
-    repositories(first: 40, after: $after, ownerAffiliations: [OWNER], privacy: PUBLIC, isFork: false) {
+    repositories(first: 40, after: $after, ownerAffiliations: [OWNER], privacy: PUBLIC) {
       pageInfo { hasNextPage endCursor }
       nodes {
-        id name nameWithOwner url stargazerCount
+        id name nameWithOwner url stargazerCount isFork
         latestRelease { tagName publishedAt isDraft isPrerelease url }
         languages(first: 100) { %s }
       }
@@ -81,6 +82,7 @@ def fetch_activity(login, token, start, now):
 def fetch_repositories(login, token):
     languages = Counter()
     stats = dict(repos=0, stars=0)
+    public_repos = []
     newest = None
     featured = None
     cursor = None
@@ -88,6 +90,9 @@ def fetch_repositories(login, token):
         data = graphql(token, REPOS_QUERY, {"login": login, "after": cursor})
         repositories = data["user"]["repositories"]
         for repo in repositories["nodes"]:
+            public_repos.append(repo["nameWithOwner"])
+            if repo["isFork"]:
+                continue
             stats["repos"] += 1
             stats["stars"] += repo["stargazerCount"]
             if repo["name"].casefold() != login.casefold():
@@ -107,7 +112,7 @@ def fetch_repositories(login, token):
                 variables = {"id": repo["id"], "after": page["pageInfo"]["endCursor"]}
                 page = graphql(token, MORE_LANGUAGES, variables)["node"]["languages"]
         if not repositories["pageInfo"]["hasNextPage"]:
-            return languages, stats, newest, featured[1] if featured else None
+            return languages, stats, newest, featured[1] if featured else None, public_repos
         cursor = repositories["pageInfo"]["endCursor"]
 
 
@@ -123,31 +128,62 @@ query SeoulMail($login: String!, $after: String) {
 """
 
 
-def fetch_mail(login, token, start, end, count_days=False):
-    """Find a public merged PR, plus dated public merges if the official calendar is empty."""
+def public_repo_merges(full_name, login, start):
+    """Read public PRs at their source when the account-level feed omits them."""
+    page = 1
+    path = quote(full_name, safe="/")
+    while True:
+        url = (f"https://api.github.com/repos/{path}/pulls?state=closed"
+               f"&sort=updated&direction=desc&per_page=100&page={page}")
+        request = Request(url, headers={"User-Agent": "seoul-pixel-profile",
+                                        "Accept": "application/vnd.github+json"})
+        with urlopen(request, timeout=45) as response:
+            items = json.load(response)
+        for item in items:
+            author = (item.get("user") or {}).get("login", "")
+            if item.get("merged_at") and author.casefold() == login.casefold():
+                yield {
+                    "number": item["number"], "url": item["html_url"],
+                    "mergedAt": item["merged_at"], "updatedAt": item["updated_at"],
+                    "repository": {"name": full_name.split("/", 1)[1], "nameWithOwner": full_name},
+                    "external": False,
+                }
+        if len(items) < 100 or items[-1]["updated_at"][:10] < start.isoformat():
+            return
+        page += 1
+
+
+def fetch_mail(login, token, start, end, public_repos, count_days=False):
+    """Combine public account and repository records, keyed by the canonical PR URL."""
+    records = {}
     cursor = None
-    own = None
-    external = None
-    dated = Counter()
-    seen = set()
+    found_external = False
     while True:
         page = graphql(token, PULL_REQUESTS, {"login": login, "after": cursor})["user"]["pullRequests"]
         for pull in page["nodes"]:
             repo = pull.get("repository")
-            if not repo or repo["visibility"] != "PUBLIC" or not pull["mergedAt"] or pull["id"] in seen:
+            if not repo or repo["visibility"] != "PUBLIC" or not pull["mergedAt"]:
                 continue
-            seen.add(pull["id"])
-            day = date.fromisoformat(pull["mergedAt"][:10])
-            if count_days and start <= day <= end:
-                dated[day] += 1
-            if repo["owner"]["login"].casefold() != login.casefold():
-                if external is None:
-                    external = {**pull, "external": True}
-            elif own is None:
-                own = {**pull, "external": False}
+            external = repo["owner"]["login"].casefold() != login.casefold()
+            records[pull["url"]] = {**pull, "external": external}
+            found_external = found_external or external
         oldest_update = page["nodes"][-1]["updatedAt"][:10] if page["nodes"] else None
-        # A PR updated before the window cannot have been merged inside it.
         read_window = count_days and (oldest_update is None or oldest_update >= start.isoformat())
-        if not page["pageInfo"]["hasNextPage"] or (external is not None and not read_window):
-            return external or own, dated
+        if not page["pageInfo"]["hasNextPage"] or (found_external and not read_window):
+            break
         cursor = page["pageInfo"]["endCursor"]
+
+    # GitHub app tokens can get a partial or empty user feed even for public PRs.
+    if count_days or not records:
+        for full_name in public_repos:
+            for pull in public_repo_merges(full_name, login, start):
+                records.setdefault(pull["url"], pull)
+    dated = Counter()
+    if count_days:
+        for pull in records.values():
+            day = date.fromisoformat(pull["mergedAt"][:10])
+            if start <= day <= end:
+                dated[day] += 1
+    mail = max(records.values(), key=lambda pr: (pr["external"], pr["updatedAt"], pr["url"]),
+               default=None)
+    return mail, dated

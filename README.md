@@ -13,8 +13,8 @@
 
 <!-- seoul-postcard:seochon -->
 
-<a href="https://github.com/WEB-0/pdf-studio"><img src="./profile/seochon.png" alt="Seochon, Seoul. WEB-0: 0 contributions in 365 days. Each lantern is a day. Woven bands show repository language shares."></a>
+<a href="https://github.com/WEB-0/pdf-studio"><img src="./profile/seochon.png" alt="Seochon, Seoul. WEB-0: 12 public merged PRs in 365 days. Each lantern is a day. Woven bands show repository language shares."></a>
 
-<a href="https://github.com/WEB-0/pdf-studio">WEB-0/pdf-studio</a> · <a href="https://github.com/WEB-0/Unity-Arduino-DigitalTwin/releases/tag/v1.0.0">Unity-Arduino-DigitalTwin v1.0.0</a>
+<a href="https://github.com/WEB-0/pdf-studio">WEB-0/pdf-studio</a> · <a href="https://github.com/WEB-0/WEB-0/pull/2">WEB-0/WEB-0#2</a> · <a href="https://github.com/WEB-0/Unity-Arduino-DigitalTwin/releases/tag/v1.0.0">Unity-Arduino-DigitalTwin v1.0.0</a>
 
 <!-- /seoul-postcard -->
