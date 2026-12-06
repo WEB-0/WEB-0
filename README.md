@@ -2,14 +2,6 @@
 
 기술, 공학, 게임, 로봇, AI에 관심이 많습니다. 학생들과 아이디어를 나누고, 함께 만들고 실험하는 다양한 프로젝트를 진행하고 싶습니다.
 
-<a href="https://github.com/WEB-0/contribution-tides">
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/WEB-0/contribution-tides/main/tides.svg?edition=kanagawa#still">
-  <img src="https://raw.githubusercontent.com/WEB-0/contribution-tides/main/tides.svg?edition=kanagawa" alt="호쿠사이의 큰 파도가 움직이는 기여 카드. 오른쪽은 공개 저장소 언어 비중, 아래는 52주간의 활동입니다." width="1080">
-</picture>
-</a>
-
-가쓰시카 호쿠사이, 〈가나가와 해변의 높은 파도 아래〉, 약 1830–32년. [메트로폴리탄 미술관 소장 판본](https://www.metmuseum.org/art/collection/search/45434)
 
 <!-- seoul-postcard:seochon -->
 
