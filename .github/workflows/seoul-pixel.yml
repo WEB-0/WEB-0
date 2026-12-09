@@ -17,20 +17,21 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.13"
-      - run: python -m pip install "Pillow==12.3.0"
-      - name: Draw the Seochon postcard
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python seoul-pixel/render.py --theme seochon --readme README.md
-      - name: Publish updated postcard
+      - name: Choose today's Seoul neighborhood
+        id: neighborhood
+        shell: python
         run: |
-          git add -- profile/seochon.png README.md
-          if git diff --cached --quiet; then exit 0; fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Refresh Seochon postcard"
-          git pull --rebase
-          git push
+          import os
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+
+          themes = ("seochon", "gwanghwamun", "jongno", "yeouido", "namsan")
+          today = datetime.now(ZoneInfo("Asia/Seoul")).date()
+          theme = themes[today.toordinal() % len(themes)]
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              print(f"theme={theme}", file=output)
+
+      - name: Publish today's Seoul postcard
+        uses: WEB-0/seoul-postcards@main
+        with:
+          theme: ${{ steps.neighborhood.outputs.theme }}
