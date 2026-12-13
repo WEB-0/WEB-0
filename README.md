@@ -1,6 +1,6 @@
-# 안녕하세요, WEB-0입니다 👋
+# Hi, I'm WEB-0 👋
 
-기술, 공학, 게임, 로봇, AI에 관심이 많습니다. 학생들과 아이디어를 나누고, 함께 만들고 실험하는 다양한 프로젝트를 진행하고 싶습니다.
+I'm interested in technology, engineering, games, robotics, and AI. I'd love to work with students on a variety of projects, sharing ideas, building things, and experimenting together.
 
 
 <!-- seoul-postcard:jongno -->
