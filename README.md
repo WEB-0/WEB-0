@@ -13,11 +13,11 @@ I'm interested in technology, engineering, games, robotics, and AI. I'd love to 
 
 </details>
 
-<!-- seoul-postcard:namsan -->
+<!-- seoul-postcard:seochon -->
 
-<a href="https://github.com/WEB-0/Dunerider"><img src="./profile/namsan.png" alt="Namsan, Seoul. WEB-0: 94 contributions in 365 days. Each lantern is a day. Woven bands show repository language shares."></a>
+<a href="https://github.com/WEB-0/Dunerider"><img src="./profile/seochon.png" alt="Seochon, Seoul. WEB-0: 118 contributions in 365 days. Each lantern is a day. Woven bands show repository language shares."></a>
 
-<a href="https://github.com/WEB-0/Dunerider">WEB-0/Dunerider</a> · <a href="https://github.com/rlaope/oh-my-hermes/pull/3742">rlaope/oh-my-hermes#3742</a> · <a href="https://github.com/WEB-0/vibecoding-tech/releases/tag/v1.0.0">vibecoding-tech v1.0.0</a>
+<a href="https://github.com/WEB-0/Dunerider">WEB-0/Dunerider</a> · <a href="https://github.com/rlaope/oh-my-hermes/pull/3742">rlaope/oh-my-hermes#3742</a> · <a href="https://github.com/WEB-0/seoul-postcards/releases/tag/v1.1.0">seoul-postcards v1.1.0</a>
 
 <!-- /seoul-postcard -->
 
