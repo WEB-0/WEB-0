@@ -13,9 +13,9 @@ I'm interested in technology, engineering, games, robotics, and AI. I'd love to 
 
 </details>
 
-<!-- seoul-postcard:gwanghwamun -->
+<!-- seoul-postcard:jongno -->
 
-<a href="https://github.com/WEB-0/Dunerider"><img src="./profile/gwanghwamun.png" alt="Gwanghwamun, Seoul. WEB-0: 126 contributions in 365 days. Each lantern is a day. Woven bands show repository language shares."></a>
+<a href="https://github.com/WEB-0/Dunerider"><img src="./profile/jongno.png" alt="Jongno, Seoul. WEB-0: 154 contributions in 365 days. Each lantern is a day. Woven bands show repository language shares."></a>
 
 <a href="https://github.com/WEB-0/Dunerider">WEB-0/Dunerider</a> · <a href="https://github.com/roypriyanshu02/awesome-github-profile-readme/pull/156">roypriyanshu02/awesome-github-profile-readme#156</a> · <a href="https://github.com/WEB-0/seoul-postcards/releases/tag/v1.1.0">seoul-postcards v1.1.0</a>
 
