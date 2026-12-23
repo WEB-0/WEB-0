@@ -13,9 +13,9 @@ I'm interested in technology, engineering, games, robotics, and AI. I'd love to 
 
 </details>
 
-<!-- seoul-postcard:yeouido -->
+<!-- seoul-postcard:namsan -->
 
-<a href="https://github.com/WEB-0/Dunerider"><img src="./profile/yeouido.png" alt="Yeouido, Seoul. WEB-0: 172 contributions in 365 days. Each lantern is a day. Woven bands show repository language shares."></a>
+<a href="https://github.com/WEB-0/Dunerider"><img src="./profile/namsan.png" alt="Namsan, Seoul. WEB-0: 234 contributions in 365 days. Each lantern is a day. Woven bands show repository language shares. 20 repositories, 5 stars. HTML 57.1%, Python 30.3%, JavaScript 6.8%, Other 5.8%."></a>
 
 <a href="https://github.com/WEB-0/Dunerider">WEB-0/Dunerider</a> · <a href="https://github.com/roypriyanshu02/awesome-github-profile-readme/pull/156">roypriyanshu02/awesome-github-profile-readme#156</a> · <a href="https://github.com/WEB-0/runboard-seoul/releases/tag/v1.0">runboard-seoul v1.0</a>
 
