@@ -13,11 +13,11 @@ I'm interested in technology, engineering, games, robotics, and AI. I'd love to 
 
 </details>
 
-<!-- seoul-postcard:namsan -->
+<!-- seoul-postcard:seochon -->
 
-<a href="https://github.com/WEB-0/Dunerider"><img src="./profile/namsan.png" alt="Namsan, Seoul. WEB-0: 234 contributions in 365 days. Each lantern is a day. Woven bands show repository language shares. 20 repositories, 5 stars. HTML 57.1%, Python 30.3%, JavaScript 6.8%, Other 5.8%."></a>
+<a href="https://github.com/WEB-0/Dunerider"><img src="./profile/seochon.png" alt="Seochon, Seoul. WEB-0: 529 contributions in 365 days. Each lantern is a day. Woven bands show repository language shares. 22 repositories, 5 stars. HTML 56.6%, Python 30.6%, JavaScript 6.9%, Other 5.8%."></a>
 
-<a href="https://github.com/WEB-0/Dunerider">WEB-0/Dunerider</a> · <a href="https://github.com/roypriyanshu02/awesome-github-profile-readme/pull/156">roypriyanshu02/awesome-github-profile-readme#156</a> · <a href="https://github.com/WEB-0/runboard-seoul/releases/tag/v1.0">runboard-seoul v1.0</a>
+<a href="https://github.com/WEB-0/Dunerider">WEB-0/Dunerider</a> · <a href="https://github.com/open-edu-lab/ai/pull/1">open-edu-lab/ai#1</a> · <a href="https://github.com/WEB-0/healfile/releases/tag/v0.1.0">healfile v0.1.0</a>
 
 <!-- /seoul-postcard -->
 
