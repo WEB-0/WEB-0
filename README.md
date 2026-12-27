@@ -13,11 +13,11 @@ I'm interested in technology, engineering, games, robotics, and AI. I'd love to 
 
 </details>
 
-<!-- seoul-postcard:jongno -->
+<!-- seoul-postcard:yeouido -->
 
-<a href="https://github.com/WEB-0/Dunerider"><img src="./profile/jongno.png" alt="Jongno, Seoul. WEB-0: 628 contributions in 365 days. Each lantern is a day. Woven bands show repository language shares. 2025-12-27 to 2026-12-26 UTC. Active days: 19 of 365. 23 repositories, 5 stars. HTML 55.1%, Python 29.9%, JavaScript 7.9%, Other 7.1%."></a>
+<a href="https://github.com/WEB-0/Dunerider"><img src="./profile/yeouido.png" alt="Yeouido, Seoul. WEB-0: 1,072 contributions in 365 days. Each lantern is a day. Woven bands show repository language shares. 2025-12-28 to 2026-12-27 UTC. Active days: 20 of 365. 26 repositories, 5 stars. HTML 51.3%, Python 28%, JavaScript 12.1%, Other 8.6%."></a>
 
-<a href="https://github.com/WEB-0/Dunerider">WEB-0/Dunerider</a> · <a href="https://github.com/rattlelang/rattle/pull/88">rattlelang/rattle#88</a> · <a href="https://github.com/WEB-0/healfile/releases/tag/v0.1.0">healfile v0.1.0</a>
+<a href="https://github.com/WEB-0/Dunerider">WEB-0/Dunerider</a> · <a href="https://github.com/rattlelang/rattle/pull/88">rattlelang/rattle#88</a> · <a href="https://github.com/WEB-0/fileply/releases/tag/v1.1.0">fileply v1.1.0</a>
 
 <!-- /seoul-postcard -->
 
