@@ -13,9 +13,9 @@ I'm interested in technology, engineering, games, robotics, and AI. I'd love to 
 
 </details>
 
-<!-- seoul-postcard:namsan -->
+<!-- seoul-postcard:seochon -->
 
-<a href="https://github.com/WEB-0/Dunerider"><img src="./profile/namsan.png" alt="Namsan, Seoul. WEB-0: 1,183 contributions in 365 days. Each lantern is a day. Woven bands show repository language shares. 2025-12-30 to 2026-12-29 UTC. Active days: 22 of 365. 26 repositories, 5 stars. HTML 49.8%, Python 27.2%, JavaScript 13.7%, Other 9.3%."></a>
+<a href="https://github.com/WEB-0/Dunerider"><img src="./profile/seochon.png" alt="Seochon, Seoul. WEB-0: 1,193 contributions in 365 days. Each lantern is a day. Woven bands show repository language shares. 2025-12-30 to 2026-12-29 UTC. Active days: 22 of 365. 26 repositories, 5 stars. HTML 47.4%, Python 25.9%, JavaScript 16.3%, Other 10.3%."></a>
 
 <a href="https://github.com/WEB-0/Dunerider">WEB-0/Dunerider</a> · <a href="https://github.com/rattlelang/rattle/pull/88">rattlelang/rattle#88</a> · <a href="https://github.com/WEB-0/fileply/releases/tag/v1.1.0">fileply v1.1.0</a>
 
